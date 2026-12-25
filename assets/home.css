@@ -11,7 +11,7 @@
 [hidden] { display: none !important; }
 .symbols { position: absolute; width: 0; height: 0; }
 .brand-mark { width: 36px; height: 36px; }
-.brand-name { font-size: 1.22rem; letter-spacing: -.04em; }
+.brand-name { font-size: 1.22rem; letter-spacing: -.025em; }
 .main-nav { margin-left: auto; }
 .header-inner { gap: 1.7rem; }
 .nav-list { gap: .5rem; }
@@ -55,8 +55,8 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
 .intro h1 {
   font-size: clamp(3.65rem, 5.3vw, 4.8rem);
   line-height: .99;
-  font-weight: 820;
-  letter-spacing: -.062em;
+  font-weight: 775;
+  letter-spacing: -.037em;
   text-wrap: balance;
 }
 .intro h1 span { color: #ffac60; }
@@ -65,6 +65,7 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   letter-spacing: -.018em;
   line-height: 1.4;
   color: #f2f1ff;
+  text-wrap: balance;
   text-shadow: 0 1px 6px #0a0926;
   margin: 18px 0 26px;
 }
@@ -224,7 +225,7 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   background: var(--tile-bg);
   transition: transform .28s var(--ease), border-color .3s, box-shadow .3s;
 }
-.tile:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tile:target, .tile:has(.get:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .stage {
   position: relative;
   width: calc(100% + 28px);
@@ -350,7 +351,7 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
 @media (max-width: 1040px) {
   .landscape { right: -2%; }
   .valley::before { background: linear-gradient(90deg, #090b22f0, #0a09269e 35%, transparent 67%); }
-  .intro p { max-width: 17rem; }
+  .intro p { max-width: 18rem; }
   .stage { height: 136px; }
   .glint { left: 13%; }
   .tile p { font-size: .87rem; }
@@ -434,9 +435,13 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   .brand-name { font-size: 1rem; }
   .intro { padding-inline: 16px; }
   .stage img { width: 64px; }
+  .stage { height: 108px; }
   .tile h3 { font-size: .9rem; }
   .tile p { font-size: .79rem; }
   .tile .get svg:last-child, .in-progress::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storefront:hover, .tile:hover, .tile:hover .glint, .tile:hover .stage img { transform: none; }
 }
 @media (max-width: 319px) {
   .shelf { grid-template-columns: 1fr; }

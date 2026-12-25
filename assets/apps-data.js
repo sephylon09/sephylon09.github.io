@@ -79,7 +79,7 @@ window.MFD_APPS = [
     privacyHash: "guess-the-time",
     supportHash: "guess-the-time",
     packageId: "com.sephylon.guessthetime",
-    tagline: "Beat friends at guessing the time.",
+    tagline: "Guess the hidden time with friends.",
     tint: "#b3e850"
   },
   {
@@ -95,7 +95,7 @@ window.MFD_APPS = [
     privacyHash: "foodfit-scan",
     supportHash: "foodfit-scan",
     packageId: "com.sephylon.foodfitscan",
-    tagline: "Scan food labels for allergens.",
+    tagline: "Scan barcodes for nutrition facts.",
     tint: "#40daa6"
   },
   {
@@ -127,7 +127,7 @@ window.MFD_APPS = [
     privacyHash: "ball-battle-arena",
     supportHash: "ball-battle-arena",
     packageId: "com.bolttable.ballbattlearena",
-    tagline: "Fuse fighters for physics duels.",
+    tagline: "Discover 1,225 fighter fusions.",
     tint: "#729cff"
   }
 ];
