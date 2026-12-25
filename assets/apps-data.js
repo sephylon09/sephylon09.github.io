@@ -116,6 +116,18 @@ window.MFD_APPS = [
   },
   {
     id: "ball-battle-arena",
+    preview: {
+      trailer: "assets/arena/trailer.mp4",
+      poster: "assets/arena/poster.webp",
+      shots: [
+        ["01-duels", "Storm Venom ricochets off a speed pad to hit Viper Drill."],
+        ["02-roster", "Choose from 50 fighters and preview Lightning’s attack."],
+        ["03-fusion", "Combine Corkscrew and Poison in Fusion mode."],
+        ["04-viper", "Viper Drill, a drill infused with venom, leaves a poison trail."],
+        ["05-opponent", "The rival Thunderfrost combines Lightning and Frostbite."],
+        ["06-collection", "The collection tracks 1,225 possible fusions and lets you replay unlocked pairs."]
+      ]
+    },
     name: "Ball Battle Arena",
     category: "Physics Auto Battler",
     kind: "game",

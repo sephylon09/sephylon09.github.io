@@ -1,83 +1,92 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Page Companions Privacy Policy</title>
-<style>
-/* One readable column, like a help page: name and date first, a short summary
-   panel, then plain sections with tables where the facts are lists. No web
-   fonts or other outside files, so reading the policy sends nothing anywhere. */
-:root {
-    --bg: #f5f7fb;
-    --surface: #ffffff;
-    --ink: #1b2a4e;
-    --text: #2b3445;
-    --muted: #5b6577;
-    --line: #d8dfeb;
-    --accent: #2459c9;
-    --accent-soft: #e7eefc;
-    --font-display: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-code: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
-    color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #10141c; --surface: #171c27; --ink: #e9eef8; --text: #d6dce7; --muted: #a2acbe;
-        --line: #2b3446; --accent: #84a9f7; --accent-soft: #1b2741; color-scheme: dark;
-    }
-}
-:root[data-theme="dark"] {
-    --bg: #10141c; --surface: #171c27; --ink: #e9eef8; --text: #d6dce7; --muted: #a2acbe;
-    --line: #2b3446; --accent: #84a9f7; --accent-soft: #1b2741; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 var(--font-body);
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-main { max-width: 44rem; margin: 0 auto; padding-block: 48px 64px; display: grid; gap: 40px; }
-header { display: grid; gap: 10px; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand img { width: 48px; height: 48px; }
-.brand span { font: 600 16px/1 var(--font-display); color: var(--muted); }
-h1 { margin: 0; font: 700 clamp(30px, 6vw, 40px)/1.15 var(--font-display); color: var(--ink); text-wrap: balance; }
-.meta { margin: 0; color: var(--muted); font-size: 14px; }
-.summary { display: grid; gap: 10px; background: var(--accent-soft); border-radius: 14px; padding: 20px 24px; }
-.summary h2 { font: 700 13px/1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-section { display: grid; gap: 14px; min-width: 0; }
-h2 { margin: 0; font: 650 23px/1.25 var(--font-display); color: var(--ink); text-wrap: balance; }
-p, ul { margin: 0; max-width: 65ch; }
-ul { padding-left: 1.25em; display: grid; gap: 8px; }
-code { font: 0.86em/1 var(--font-code); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-tbody tr:last-child td { border-bottom: 0; }
-th { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-td:first-child { width: 28%; font-weight: 600; color: var(--ink); }
-td code { white-space: normal; }
-a { color: var(--accent); text-underline-offset: 2px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-footer { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-@media (max-width: 480px) {
-    main { padding-block: 32px 48px; gap: 32px; }
-    .summary { padding: 16px 18px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Apply the saved theme before CSS paints (dark is the default). */
+    (function () {
+      var t = "dark";
+      try { if (localStorage.getItem("mfd-theme") === "light") t = "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <meta name="theme-color" content="#0C0E13">
+
+  <title>Page Companions Privacy Policy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="canonical" href="https://sephylon09.github.io/page-companions-privacy.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/studio.css">
+  <link rel="stylesheet" href="assets/guide.css">
 </head>
-<body>
-<main>
-    <header>
-        <div class="brand"><img src="data:image/png;base64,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" alt="" width="48" height="48"><span>Page Companions</span></div>
-        <h1>Privacy Policy</h1>
+<body class="studio">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <a href="/" class="brand" aria-label="Mini Forge Dev — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path fill="var(--accent)" d="M5.2 10.5 H21 C25.6 10.5 28.6 12.4 29.8 15.4 C27.1 16.9 23.9 17.5 20.8 17.5 H5.2 Q3 17.5 3 15.3 V12.7 Q3 10.5 5.2 10.5 Z"/>
+          <path fill="var(--accent)" opacity="0.82" d="M11.8 17.5 H18.6 L17.8 22 H12.6 Z"/>
+          <rect fill="var(--accent)" opacity="0.55" x="8" y="22" width="14.5" height="4.3" rx="1.7"/>
+          <path fill="var(--ember)" d="M25.8 1.4 L26.9 3.8 L29.3 4.9 L26.9 6 L25.8 8.4 L24.7 6 L22.3 4.9 L24.7 3.8 Z"/>
+          <circle fill="var(--ember)" opacity="0.85" cx="7.2" cy="6.4" r="1.4"/>
+        </svg>
+        <span class="brand-name">Mini Forge <em>Dev</em></span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="/#apps"              class="nav-link">Apps &amp; games</a></li>
+          <li><a href="privacy-policy.html" class="nav-link">Privacy</a></li>
+          <li><a href="support.html"        class="nav-link">Support</a></li>
+          <li><a href="#contact"            class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+          <svg class="theme-toggle-icon theme-toggle-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-toggle-icon theme-toggle-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span class="theme-toggle-thumb" aria-hidden="true"></span>
+        </button>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="main-nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════ MAIN ══════════════════ -->
+  <main id="main-content" class="container">
+    <div class="guide-banner">
+      <h1>Privacy Policy</h1>
+      <p>Page Companions for Chrome</p>
+    </div>
+    <article class="companion">
+      <header>
+        <div class="companion-id"><img src="data:image/png;base64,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" alt="" width="48" height="48"><span>Page Companions</span></div>
         <p class="meta">Last updated 23 October 2026 · Applies to Page Companions 1.3.0</p>
-    </header>
+      </header>
 
     <div class="summary">
         <h2>In short</h2>
@@ -178,7 +187,21 @@ footer { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(-
     <footer>
         <p>Page Companions' use of information received from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including the Limited Use requirements</a>.</p>
     </footer>
-</main>
+    </article>
+  </main>
+  <footer class="container" id="contact">
+    <div class="credits">
+      <span>© <span id="footer-year">2026</span> Mini Forge Dev</span>
+      <a class="mail" href="mailto:miniforgedev@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        miniforgedev@gmail.com
+      </a>
+      <nav aria-label="Help"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a><a href="app-ads.txt">app-ads.txt</a></nav>
+    </div>
+    <p>Anime Pulse is independent of AniList and anime publishers. Google Play is a trademark of Google LLC.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="assets/theme.js"></script>
 </body>
 </html>
-

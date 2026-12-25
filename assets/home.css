@@ -1,23 +1,4 @@
-/* Mini Forge Dev homepage. Shared colors and navigation live in styles.css. */
-:root {
-  --container-max: 1248px;
-  --header-h: 78px;
-  --accent: #ff994a;
-  --accent-strong: #ffab65;
-  --tile-bg: #151721;
-  --glow: 24%;
-}
-:root[data-theme="light"] { --tile-bg: white; --glow: 35%; }
-[hidden] { display: none !important; }
 .symbols { position: absolute; width: 0; height: 0; }
-.brand-mark { width: 36px; height: 36px; }
-.brand-name { font-size: 1.22rem; letter-spacing: -.025em; }
-.main-nav { margin-left: auto; }
-.header-inner { gap: 1.7rem; }
-.nav-list { gap: .5rem; }
-.nav-link { font-weight: 600; }
-.nav-link:hover { color: var(--accent-strong); }
-main.container { padding-top: calc(var(--header-h) + 6px); }
 
 /* The landscape and light sources always share the original 3:1 frame. */
 .valley {
@@ -69,7 +50,7 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   text-shadow: 0 1px 6px #0a0926;
   margin: 18px 0 26px;
 }
-.storefront, .get, .in-progress, .mail, .filters, .filters button, .motion {
+.storefront, .get, .in-progress, .filters, .filters button, .motion {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,7 +162,7 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
 }
 
 /* Catalog */
-.catalog-head, .credits, .credits nav, .help-links {
+.catalog-head, .help-links {
   display: flex;
   align-items: center;
   gap: 24px;
@@ -341,12 +322,8 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
 .detail-action .get { background: var(--text-primary); color: var(--page-bg); }
 .detail-action .get:hover { opacity: .86; }
 .help-links { justify-content: center; font-weight: 550; }
-.help-links a:hover, #contact a:hover, .simple-list a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+.help-links a:hover, .simple-list a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
 .simple-list li { padding-block: 10px; }
-#contact { margin-top: 54px; padding-bottom: 32px; font-size: .895rem; color: var(--text-secondary); }
-.credits { padding: 28px 0 16px; border-top: 1px solid var(--border); justify-content: space-between; font-weight: 550; flex-wrap: wrap; }
-.mail { gap: 8px; }
-#contact p { font-size: .79rem; color: var(--text-muted); }
 
 @media (max-width: 1040px) {
   .landscape { right: -2%; }
@@ -355,24 +332,15 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   .stage { height: 136px; }
   .glint { left: 13%; }
   .tile p { font-size: .87rem; }
-  .header-inner { gap: 1rem; }
 }
 @media (max-width: 925px) {
   .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nav-list { gap: 0; }
-  .nav-link { padding-inline: .6rem; }
   .valley { min-height: 310px; }
   .intro { padding: 32px; }
   .intro h1 { font-size: 3.25rem; }
   .landscape { width: 940px; right: -4%; }
 }
 @media (max-width: 767px) {
-  :root { --header-h: 65px; --container-px: 18px; }
-  .header-inner { gap: .4rem; }
-  .brand-name { font-size: 1.1rem; }
-  .brand { gap: 7px; }
-  .brand-mark { width: 30px; height: 30px; }
-  main.container { padding-top: 67px; }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters button { padding-inline: 12px; }
   .valley { border-radius: 21px; }
@@ -384,12 +352,8 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   .storefront { min-height: 44px; font-size: .9rem; padding-inline: 15px; border-radius: 13px; }
   .storefront svg:last-child { width: 14px; }
   .motion { right: 10px; bottom: 10px; }
-  .credits { flex-direction: column; gap: 16px; }
-  .credits span { order: 3; }
-  #contact { text-align: center; margin-top: 36px; }
 }
 @media (max-width: 620px) {
-  :root { --container-px: 14px; }
   .valley {
     align-items: flex-start;
     min-height: 0;
@@ -431,8 +395,6 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
   .upcoming .more svg { top: 10px; right: 10px; }
 }
 @media (max-width: 370px) {
-  .header-inner { gap: 0; }
-  .brand-name { font-size: 1rem; }
   .intro { padding-inline: 16px; }
   .stage img { width: 64px; }
   .stage { height: 108px; }
@@ -445,5 +407,4 @@ main.container { padding-top: calc(var(--header-h) + 6px); }
 }
 @media (max-width: 319px) {
   .shelf { grid-template-columns: 1fr; }
-  .brand-mark { display: none; }
 }

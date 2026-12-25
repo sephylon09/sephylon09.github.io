@@ -1,0 +1,60 @@
+/* Shared by all studio pages, including standalone policy and error pages. */
+:root {
+  --container-max: 1248px;
+  --header-h: 78px;
+  --accent: #ff994a;
+  --accent-strong: #ffab65;
+  --tile-bg: #151721;
+  --glow: 24%;
+}
+:root[data-theme="light"] { --tile-bg: white; --glow: 35%; }
+[hidden] { display: none !important; }
+.brand-mark { width: 36px; height: 36px; }
+.brand-name { font-size: 1.22rem; letter-spacing: -.025em; }
+.main-nav { margin-left: auto; }
+.header-inner { gap: 1.7rem; }
+.nav-list { gap: .5rem; }
+.nav-link { font-weight: 600; }
+.nav-link:hover { color: var(--accent-strong); }
+main.container { padding-top: calc(var(--header-h) + 6px); }
+
+html { scrollbar-gutter: stable; }
+body { overflow-x: clip; }
+.site-header { background: var(--page-bg); }
+.nav-link[aria-current=page] { font-weight: 600; }
+.credits, .credits nav { display: flex; align-items: center; gap: 24px; }
+.mail { display: inline-flex; align-items: center; justify-content: center; }
+#contact a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+#contact { margin-top: 54px; padding-bottom: 32px; font-size: .895rem; color: var(--text-secondary); }
+.credits { padding: 28px 0 16px; border-top: 1px solid var(--border); justify-content: space-between; font-weight: 550; flex-wrap: wrap; }
+.mail { gap: 8px; }
+#contact p { font-size: .79rem; color: var(--text-muted); }
+
+@media (max-width: 1040px) {
+  .header-inner { gap: 1rem; }
+}
+@media (max-width: 925px) {
+  .nav-list { gap: 0; }
+  .nav-link { padding-inline: .6rem; }
+}
+@media (max-width: 767px) {
+  :root { --header-h: 65px; --container-px: 18px; }
+  .header-inner { gap: .4rem; }
+  .brand-name { font-size: 1.1rem; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 30px; height: 30px; }
+  main.container { padding-top: 67px; }
+  .credits { flex-direction: column; gap: 16px; }
+  .credits span { order: 3; }
+  #contact { text-align: center; margin-top: 36px; }
+}
+@media (max-width: 620px) {
+  :root { --container-px: 14px; }
+}
+@media (max-width: 370px) {
+  .header-inner { gap: 0; }
+  .brand-name { font-size: 1rem; }
+}
+@media (max-width: 319px) {
+  .brand-mark { display: none; }
+}

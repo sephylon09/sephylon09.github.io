@@ -1,0 +1,188 @@
+/* Game preview — poster and stills share their original portrait framing. */
+html:has(dialog[open]) { overflow: hidden; }
+#app-ball-battle-arena .more { color: #fff; }
+#app-ball-battle-arena .more svg { top: 10px; right: 10px; transition: transform .25s var(--ease); }
+#app-ball-battle-arena:hover .more svg { transform: scale(1.12); }
+#arena-preview {
+  --frame: min(342px, 41vh);
+  width: min(774px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  background: var(--tile-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  color: var(--text-primary);
+  margin: auto;
+  padding: 0;
+  overscroll-behavior: contain;
+  box-shadow: var(--shadow-lg);
+}
+#arena-preview::backdrop { background: #030418cf; backdrop-filter: blur(10px); }
+#arena-preview[open] { animation: arrive .24s ease-out; }
+.showcase {
+  display: grid;
+  grid-template: "screen title" auto "screen pitch" auto "screen tools" auto
+                 "screen shots" 1fr "screen help" auto / minmax(238px, var(--frame)) minmax(274px, 1fr);
+  align-items: center;
+  gap: 14px 30px;
+  padding: 22px 30px 22px 22px;
+  background: radial-gradient(ellipse at left top, #707fff26, transparent 66%);
+}
+.round-control {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  transition: color .2s, background .2s;
+}
+.round-control svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.round-control:hover { color: var(--accent-strong); background: var(--accent-soft); }
+.close-preview { position: absolute; top: 14px; right: 14px; z-index: 2; }
+.game-title { grid-area: title; display: flex; align-items: center; gap: 13px; margin: 14px 28px 0 0; }
+.game-icon img { border-radius: 25%; }
+#preview-title { font-size: clamp(1.28rem, 2.5vw, 1.55rem); letter-spacing: -.04em; }
+.game-status { display: flex; margin-top: 4px; }
+.game-status .in-progress { background: transparent; min-height: 0; padding: 0; gap: 6px; font-size: .82rem; }
+.game-status .get { min-height: 30px; }
+.game-pitch { grid-area: pitch; color: var(--text-secondary); line-height: 1.48; text-wrap: pretty; }
+.screen {
+  grid-area: screen;
+  width: 100%;
+  aspect-ratio: 9/16;
+  position: relative;
+  align-self: center;
+  overflow: hidden;
+  background: #080d24;
+  border-radius: 15px;
+  box-shadow: 0 0 0 1px var(--border-strong),0 14px 35px #0002;
+}
+.screen video, .screen img, .view-still, .start-trailer, .media-error {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.start-trailer, .media-error {
+  display: grid;
+  place-content: center;
+  background: linear-gradient(transparent 24%, #03092b36 50%, transparent 75%);
+}
+.start-trailer span {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  color: #201407;
+  background: #ffac60;
+  border: 3px solid #ffdbb3;
+  box-shadow: 0 5px 35px #07091f99, 0 0 0 8px #ffb25130;
+  transition: transform .22s var(--ease);
+}
+.start-trailer:hover span { transform: scale(1.08); }
+.media-error { text-align: center; background: #080d24ec; color: #fff; }
+.media-error a { text-decoration: underline; }
+.view-still { cursor: zoom-in; }
+.expand-icon { position: absolute; bottom: 10px; right: 10px; color: white; background: #06091bbb; border: 1px solid #ffffff50; }
+.preview-selection, .stepper, .show-trailer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.preview-selection { grid-area: tools; gap: 6px; }
+.stepper { gap: 7px; }
+.shot-number { text-align: center; min-width: 5.6rem; font-weight: 600; font-size: .83rem; color: var(--text-secondary); }
+.show-trailer {
+  gap: 6px;
+  padding: 0 13px;
+  min-height: 39px;
+  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  font-weight: 660;
+  font-size: .86rem;
+}
+.show-trailer span { opacity: .76; font-size: .77rem; font-variant-numeric: tabular-nums; }
+.show-trailer[aria-pressed=true] { background: #ffab60; color: #211305; border-color: transparent; }
+.show-trailer:hover { border-color: var(--accent); }
+.shots {
+  grid-area: shots;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-content: center;
+}
+.shots button {
+  border-radius: 11px;
+  transition: transform .2s var(--ease), opacity .2s;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.shots img { width: 100%; height: min(18vh, 167px); object-fit: cover; object-position: 50% 0; }
+.shots button:hover { transform: translateY(-3px); }
+.shots button[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.shots button:focus-visible { box-shadow: 0 0 0 6px var(--text-primary); }
+.showcase .help-links { grid-area: help; color: var(--text-secondary); font-size: .91rem; padding: 5px 0; }
+@media (max-width: 768px) {
+  .showcase { gap: 14px 20px; padding: 18px; grid-template-columns: minmax(220px, .92fr) 1fr; }
+  .show-trailer span { display: none; }
+  .stepper { gap: 2px; }
+  .game-title { margin-top: 8px; }
+  .game-icon { width: 42px; }
+  .game-icon img { height: auto; }
+}
+@media (max-width: 650px) {
+  #arena-preview { width: min(430px, 96vw); border-radius: 18px; max-height: 96dvh; }
+  .showcase {
+    grid-template: "title" auto "screen" auto "tools" auto "shots" auto "help" auto / minmax(0, 1fr);
+    padding: 16px;
+    gap: 13px;
+  }
+  .game-title { margin: 0 33px 0 0; gap: 10px; }
+  #preview-title { font-size: clamp(1.03rem, 4.9vw, 1.32rem); }
+  .game-status { margin-top: 0; }
+  .game-pitch { display: none; }
+  .screen { width: min(100%, max(166px, 28dvh)); justify-self: center; border-radius: 11px; }
+  .start-trailer span { width: 55px; height: 55px; }
+  .stepper { gap: 5px; }
+  .shots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .shots button { border-radius: 6px; }
+  .shots img { height: auto; aspect-ratio: 9/16; }
+  .showcase .help-links { padding: 0; }
+}
+@media (max-width: 370px) {
+  #app-ball-battle-arena .more svg { width: 22px; height: 22px; top: 7px; right: 7px; }
+  .showcase { padding: 12px; gap: 11px; }
+  .stepper { gap: 0; }
+  .show-trailer { padding: 0 9px; }
+}
+#arena-preview.enlarged {
+  background: #05071a;
+  color: white;
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+}
+.enlarged .showcase {
+  padding: 10px;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  grid-template: "screen" minmax(0, 1fr) "tools" 44px / 100%;
+}
+.enlarged .game-title, .enlarged .game-pitch, .enlarged .show-trailer,
+.enlarged .shots, .enlarged .help-links, .enlarged .expand-icon { display: none; }
+.enlarged .view-still { cursor: zoom-out; }
+.enlarged .screen { width: min(100%, calc((100dvh - 74px) * .5625)); }
+.enlarged .stepper { gap: 14px; }
+.enlarged .shot-number { color: #fff; }
+.enlarged .round-control { background: #232743ee; color: white; width: 42px; height: 42px; }
+@media (prefers-reduced-motion: reduce) {
+  .shots button:hover, .start-trailer:hover span, #app-ball-battle-arena:hover .more svg { transform: none; }
+}

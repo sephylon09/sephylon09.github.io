@@ -86,8 +86,15 @@
         tile.classList.add("upcoming");
       }
       const info = tile.querySelector(".more");
-      info.setAttribute("aria-label", "About " + app.name + ", support and privacy");
-      info.addEventListener("click", () => details(app, action));
+      if (app.preview && window.MFD_PREVIEW) {
+        info.setAttribute("aria-label", app.name + " trailer, screenshots and details");
+        info.title = "Trailer and screenshots";
+        info.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="11" fill="#0b1021" stroke="#ffffff60"/><path d="M9 6.8v10.4l8.5-5.2z"/></svg>';
+        info.addEventListener("click", () => window.MFD_PREVIEW(app, action));
+      } else {
+        info.setAttribute("aria-label", "About " + app.name + ", support and privacy");
+        info.addEventListener("click", () => details(app, action));
+      }
       grid.append(tile);
     }
 
@@ -116,7 +123,14 @@
       });
     }
     filter("all");
+    function openPreviewLink() {
+      if (location.hash !== "#arena-preview") return;
+      const trigger = grid.querySelector("#app-ball-battle-arena .more");
+      if (trigger && window.MFD_PREVIEW) trigger.click();
+    }
+    openPreviewLink();
     window.addEventListener("hashchange", () => {
+      openPreviewLink();
       const target = document.getElementById(location.hash.slice(1));
       if (target && target.hidden && grid.contains(target)) {
         filter("all");
@@ -167,15 +181,23 @@
     /* Build one tab per panel that exists on this page */
     selector.setAttribute("role", "tablist");
     var tabs = [];
+    var mobile = container.querySelector(".mobile-app");
+    selector.setAttribute("aria-orientation", "vertical");
+    var related = container.querySelector("[data-related]");
     for (var t = 0; t < panelIds.length; t++) {
       var app = findApp(panelIds[t]);
       if (!app) continue;
       var tab = el("button", "app-select-tab");
       tab.type = "button";
+      tab.id = "tab-" + app.id;
       tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", app.id);
+      panels[t].setAttribute("role", "tabpanel");
+      panels[t].setAttribute("aria-labelledby", tab.id);
       tab.setAttribute("data-app", app.id);
       tab.setAttribute("aria-selected", "false");
       tab.setAttribute("tabindex", "-1");
+      if (mobile) mobile.add(new Option(app.name, app.id));
       tab.appendChild(icon(app, 32, false));
       tab.appendChild(el("span", "app-select-name", app.name));
       selector.appendChild(tab);
@@ -184,6 +206,16 @@
     if (!tabs.length) return;
 
     function activate(appId, focusTab) {
+      var app = findApp(appId);
+      if (app && mobile) {
+        mobile.value = app.id;
+        container.querySelector(".current-icon").src = app.optimizedLogo;
+      }
+      if (related && app) {
+        var support = related.dataset.related === "support";
+        related.href = support ? "support.html#" + app.supportHash : "privacy-policy.html#" + app.privacyHash;
+        related.textContent = app.name + (support ? " support" : " privacy policy");
+      }
       for (var i = 0; i < tabs.length; i++) {
         var match = tabs[i].getAttribute("data-app") === appId;
         tabs[i].classList.toggle("active", match);
@@ -230,16 +262,21 @@
     container.classList.add("switcher-ready");
     applyHash(true);
 
+    function choose(id) {
+      if (id === resolveHash().app) return;
+      if (history.pushState) history.pushState(null, "", "#" + id);
+      else window.location.hash = id;
+      activate(id, false);
+      // Keep the selected app in view when switching from a long, scrolled policy.
+      var panel = document.getElementById(id);
+      if (panel.getBoundingClientRect().top < 78) panel.scrollIntoView({block: "start"});
+    }
+    if (mobile) mobile.addEventListener("change", function () { choose(mobile.value); });
+
     for (var k = 0; k < tabs.length; k++) {
       (function (tab, idx) {
         tab.addEventListener("click", function () {
-          var id = tab.getAttribute("data-app");
-          if (history.pushState) {
-            history.pushState(null, "", "#" + id);
-          } else {
-            window.location.hash = id;
-          }
-          activate(id, false);
+          choose(tab.getAttribute("data-app"));
         });
         tab.addEventListener("keydown", function (e) {
           var next = null;
@@ -261,6 +298,7 @@
     }
 
     window.addEventListener("hashchange", function () {
+      if (location.hash === "#contact" || location.hash === "#main-content") return;
       applyHash(true);
     });
   }
