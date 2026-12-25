@@ -13,20 +13,23 @@
   </script>
   <meta name="theme-color" content="#0C0E13">
 
-  <title>Mini Forge Dev — Small Apps, Carefully Forged</title>
-  <meta name="description" content="Mini Forge Dev is an independent Android studio making focused games and tools: Anime Pulse, Letter Rise, LetterForge, Emoji Guess, Guess The Time, FoodFit Scan, Match The Color, and Ball Battle Arena.">
+  <title>Mini Forge Dev — Android Apps &amp; Games</title>
+  <meta name="description" content="Explore indie Android games and everyday apps from Mini Forge Dev, from word puzzles to anime schedules and food scanning.">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="canonical" href="https://sephylon09.github.io/">
 
   <meta property="og:type"        content="website">
-  <meta property="og:title"       content="Mini Forge Dev — Small Apps, Carefully Forged">
-  <meta property="og:description" content="Focused Android games and tools from an independent studio: Anime Pulse, Letter Rise, LetterForge, Emoji Guess, Guess The Time, FoodFit Scan, Match The Color, and Ball Battle Arena.">
+  <meta property="og:title"       content="Mini Forge Dev — Android Apps &amp; Games">
+  <meta property="og:description" content="Explore indie Android games and everyday apps from Mini Forge Dev, from word puzzles to anime schedules and food scanning.">
   <meta property="og:url"         content="https://sephylon09.github.io/">
 
+  <meta property="og:image" content="https://sephylon09.github.io/assets/forge.webp">
+  <link rel="preload" as="image" href="assets/forge.webp">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
+<body class="studio">
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -47,8 +50,7 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="/"                   class="nav-link" aria-current="page">Home</a></li>
-          <li><a href="#apps"               class="nav-link">Apps</a></li>
+          <li><a href="#apps"               class="nav-link">Apps &amp; games</a></li>
           <li><a href="privacy-policy.html" class="nav-link">Privacy</a></li>
           <li><a href="support.html"        class="nav-link">Support</a></li>
           <li><a href="#contact"            class="nav-link">Contact</a></li>
@@ -84,327 +86,130 @@
   </header>
 
   <!-- ══════════════════ MAIN ══════════════════ -->
-  <main id="main-content">
+  <main id="main-content" class="container">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="play-store" viewBox="0 0 24 26">
+        <path fill="#35a85a" d="M1.2.9Q2-.2 3.7.7l14.6 8.4L13 14Z"/>
+        <path fill="#ea4335" d="M1.2 25.1q.8 1.1 2.5.2l14.6-8.4L13 12Z"/>
+        <path fill="#fbbc04" d="m17.3 8.5 5.3 3a1.7 1.7 0 0 1 0 3l-5.3 3-4.6-4.5Z"/>
+        <path fill="#4285f4" d="M1.2.9Q.5 1.5.5 3v20q0 1.5.7 2.1L13.4 13Z"/>
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
 
-    <!-- ── Hero ─────────────────────────────── -->
-    <section class="hero-section" aria-labelledby="hero-heading">
-      <div class="container hero-inner">
-
-        <div class="hero-content">
-          <p class="eyebrow">Independent Android studio</p>
-          <h1 id="hero-heading">Small apps, <em>carefully forged</em>.</h1>
-          <p class="hero-desc">
-            Mini Forge Dev builds focused Android games and everyday tools —
-            small in scope, polished in the details, and improved with every release.
-          </p>
-          <div class="hero-cta">
-            <a href="#apps"    class="btn btn-primary">Explore our apps</a>
-            <a href="#contact" class="btn btn-secondary">Contact support</a>
-          </div>
-          <p class="hero-meta">
-            <span><span data-app-count="all">8</span>&nbsp;apps</span>
-            <span><span data-app-count="published">3</span>&nbsp;on Google Play</span>
-            <span>Built for Android</span>
-          </p>
-        </div>
-
-        <!-- Decorative forge visual: our real apps on the anvil -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-forge">
-            <div class="hf-sparks">
-              <span class="hf-spark hf-spark-1"></span>
-              <span class="hf-spark hf-spark-2"></span>
-              <span class="hf-spark hf-spark-3"></span>
-              <span class="hf-spark hf-spark-4"></span>
-              <span class="hf-spark hf-spark-5"></span>
-            </div>
-
-            <div class="hf-phone">
-              <div class="hf-screen">
-                <div class="hf-screen-title">
-                  <svg viewBox="0 0 32 32" aria-hidden="true">
-                    <path fill="var(--accent)" d="M5.2 10.5 H21 C25.6 10.5 28.6 12.4 29.8 15.4 C27.1 16.9 23.9 17.5 20.8 17.5 H5.2 Q3 17.5 3 15.3 V12.7 Q3 10.5 5.2 10.5 Z"/>
-                    <path fill="var(--accent)" opacity="0.82" d="M11.8 17.5 H18.6 L17.8 22 H12.6 Z"/>
-                    <rect fill="var(--accent)" opacity="0.55" x="8" y="22" width="14.5" height="4.3" rx="1.7"/>
-                    <path fill="var(--ember)" d="M25.8 1.4 L26.9 3.8 L29.3 4.9 L26.9 6 L25.8 8.4 L24.7 6 L22.3 4.9 L24.7 3.8 Z"/>
-                  </svg>
-                  Mini Forge Dev
-                </div>
-                <div class="hf-app-grid">
-                  <div class="hf-app"><img src="assets/app-icons/animepulse.webp"   alt="" width="38" height="38"><span>Anime Pulse</span></div>
-                  <div class="hf-app"><img src="assets/app-icons/letterrise.webp"   alt="" width="38" height="38"><span>Letter Rise</span></div>
-                  <div class="hf-app"><img src="assets/app-icons/letterforge.webp"  alt="" width="38" height="38"><span>LetterForge</span></div>
-                  <div class="hf-app"><img src="assets/app-icons/emojiguess.webp"   alt="" width="38" height="38"><span>Emoji Guess</span></div>
-                  <div class="hf-app"><img src="assets/app-icons/guessthetime.webp" alt="" width="38" height="38"><span>Guess Time</span></div>
-                  <div class="hf-app"><img src="assets/app-icons/foodfit.webp"      alt="" width="38" height="38"><span>FoodFit</span></div>
-                </div>
-                <div class="hf-screen-foot">Forged for Android</div>
-              </div>
-            </div>
-
-            <div class="hf-platform">
-              <div class="hf-glow"></div>
-              <svg class="hf-anvil" viewBox="0 0 160 64" fill="currentColor" aria-hidden="true">
-                <path d="M30 6 H98 C120 6 140 10 152 18 C141 26 121 30 99 30 H30 Q21 30 21 21 V15 Q21 6 30 6 Z"/>
-                <path opacity="0.82" d="M58 30 H96 L89 45 H65 Z"/>
-                <path class="anvil-base" opacity="0.55" d="M52 45 H102 L112 55.5 Q113.5 58 109.5 58 H44.5 Q40.5 58 42 55.5 Z"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
+    <section class="valley" aria-labelledby="hero-heading">
+      <div class="landscape" aria-hidden="true">
+        <img src="assets/forge.webp" alt="" width="2172" height="724" fetchpriority="high">
+        <div class="firelight"></div>
+        <div class="night-sky"></div>
       </div>
+      <div class="intro">
+        <h1 id="hero-heading">Small apps.<br><span>Big fun.</span></h1>
+        <p>Indie games and everyday tools for Android.</p>
+        <a class="storefront" href="https://play.google.com/store/apps/developer?id=Sephylon" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="22" aria-hidden="true"><use href="#play-store"/></svg>
+          View on Google Play
+          <svg width="16" height="16" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+      <button type="button" class="motion" aria-label="Pause animation" title="Pause animation" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
+          <path class="resume" d="M4 1v14l11-7z"/>
+        </svg>
+      </button>
     </section>
 
-    <!-- ── How we build ─────────────────────── -->
-    <section class="values-strip" aria-label="How we build">
-      <div class="container values-row">
-
-        <div class="value-item">
-          <div class="value-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5" fill="currentColor"/>
-            </svg>
-          </div>
-          <div>
-            <h2>Focused by design</h2>
-            <p>Each app does one thing well — no bloat, no feature creep.</p>
-          </div>
+    <section id="apps" aria-labelledby="apps-heading">
+      <div class="catalog-head">
+        <h2 id="apps-heading">Apps &amp; games</h2>
+        <div class="filters" role="group" aria-label="Filter apps and games" hidden>
+          <button type="button" data-kind="all" aria-pressed="true">All</button>
+          <button type="button" data-kind="game" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 5h8q4.2 0 5 5l1 6c.5 3-2.2 4.3-4.2 2.3L15 15.5H9l-2.8 2.8C4.2 20.3 1.5 19 2 16l1-6q.8-5 5-5Z"/>
+              <path d="M6 10.5h4M8 8.5v4m7-1h.1m2.4-2h.1"/>
+            </svg>Games
+          </button>
+          <button type="button" data-kind="app" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="6.3" height="6.3" rx="1.5"/><rect x="12.2" y="1.5" width="6.3" height="6.3" rx="1.5"/>
+              <rect x="1.5" y="12.2" width="6.3" height="6.3" rx="1.5"/><rect x="12.2" y="12.2" width="6.3" height="6.3" rx="1.5"/>
+            </svg>Apps
+          </button>
         </div>
-
-        <div class="value-item">
-          <div class="value-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-            </svg>
-          </div>
-          <div>
-            <h2>Built with care</h2>
-            <p>Small details, clear interfaces, and respect for your privacy.</p>
-          </div>
-        </div>
-
-        <div class="value-item">
-          <div class="value-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-            </svg>
-          </div>
-          <div>
-            <h2>Improved continuously</h2>
-            <p>Regular updates shaped by feedback and real use.</p>
-          </div>
-        </div>
-
       </div>
+      <p role="status" class="sr-only" id="result-count"></p>
+      <div class="shelf" data-app-grid></div>
+      <noscript>
+        <ul class="simple-list">
+          <li id="app-anime-pulse"><a href="https://play.google.com/store/apps/details?id=com.sephylon.animepulse">Anime Pulse ↗</a></li>
+          <li id="app-letter-rise"><a href="https://play.google.com/store/apps/details?id=com.sephylon.letterrise">Letter Rise ↗</a></li>
+          <li id="app-letterforge"><a href="https://play.google.com/store/apps/details?id=com.sephylon.letterforge">Letter Forge ↗</a></li>
+          <li id="app-emoji-guess"><a href="https://play.google.com/store/apps/details?id=com.sephylon.emojiguess">Emoji Guess ↗</a></li>
+          <li id="app-guess-the-time"><a href="https://play.google.com/store/apps/details?id=com.sephylon.guessthetime">Guess The Time ↗</a></li>
+          <li id="app-foodfit-scan"><a href="https://play.google.com/store/apps/details?id=com.sephylon.foodfitscan">Food Fit Scan ↗</a></li>
+          <li id="app-match-the-color"><a href="https://play.google.com/store/apps/details?id=com.sephylon.matchthecolor">Match The Color ↗</a></li>
+          <li id="app-ball-battle-arena">Ball Battle Arena · In development</li>
+        </ul>
+      </noscript>
     </section>
 
-    <!-- ── App directory ────────────────────── -->
-    <section class="apps-section" id="apps" aria-labelledby="apps-heading">
-      <div class="container">
-
-        <div class="section-header">
-          <p class="eyebrow">App directory</p>
-          <h2 class="section-title" id="apps-heading">Our apps</h2>
-          <p class="section-desc">
-            Focused Android apps — puzzle games, multiplayer fun, and everyday utilities.
-          </p>
+    <template id="tile">
+      <article class="tile">
+        <div class="stage" aria-hidden="true">
+          <i class="glint"></i><i class="glint"></i><i class="glint"></i>
         </div>
+        <h3></h3>
+        <p></p>
+        <a class="get" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="17" aria-hidden="true"><use href="#play-store"/></svg>
+          Google Play
+          <svg width="14" height="14" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <button type="button" class="more" aria-haspopup="dialog">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.25"/><path d="M12 11v5M12 7.6v.3"/>
+          </svg>
+        </button>
+      </article>
+    </template>
 
-        <div class="apps-group" aria-labelledby="apps-published-heading">
-          <div class="apps-group-head">
-            <h3 class="apps-group-title" id="apps-published-heading">Available on Google Play</h3>
-            <span class="apps-group-count" data-app-count="published">3</span>
-          </div>
-          <div class="app-grid" data-app-grid="published">
-            <noscript>
-              <div class="apps-noscript">
-                <ul>
-                  <li><strong>Anime Pulse</strong> — Anime Schedule &amp; Discovery.
-                    <a href="https://play.google.com/store/apps/details?id=com.sephylon.animepulse" target="_blank" rel="noopener noreferrer">Google Play</a> ·
-                    <a href="privacy-policy.html#anime-pulse">Privacy</a> ·
-                    <a href="support.html#anime-pulse">Support</a></li>
-                  <li><strong>Letter Rise</strong> — Word Puzzle Game.
-                    <a href="https://play.google.com/store/apps/details?id=com.sephylon.letterrise" target="_blank" rel="noopener noreferrer">Google Play</a> ·
-                    <a href="privacy-policy.html#letter-rise">Privacy</a> ·
-                    <a href="support.html#letter-rise">Support</a></li>
-                  <li><strong>LetterForge</strong> — Word Puzzle Game.
-                    <a href="https://play.google.com/store/apps/details?id=com.sephylon.letterforge" target="_blank" rel="noopener noreferrer">Google Play</a> ·
-                    <a href="privacy-policy.html#letterforge">Privacy</a> ·
-                    <a href="support.html#letterforge">Support</a></li>
-                </ul>
-              </div>
-            </noscript>
-          </div>
-        </div>
-
-        <div class="apps-group" aria-labelledby="apps-soon-heading">
-          <div class="apps-group-head">
-            <h3 class="apps-group-title" id="apps-soon-heading">Coming next</h3>
-            <span class="apps-group-count" data-app-count="coming-soon">5</span>
-          </div>
-          <div class="app-grid" data-app-grid="coming-soon">
-            <noscript>
-              <div class="apps-noscript">
-                <ul>
-                  <li><strong>Emoji Guess</strong> — Emoji Puzzle Game (in development).
-                    <a href="privacy-policy.html#emoji-guess">Privacy</a> ·
-                    <a href="support.html#emoji-guess">Support</a></li>
-                  <li><strong>Guess The Time</strong> — Multiplayer Guessing Game (in development).
-                    <a href="privacy-policy.html#guess-the-time">Privacy</a> ·
-                    <a href="support.html#guess-the-time">Support</a></li>
-                  <li><strong>FoodFit Scan</strong> — Food Barcode &amp; Nutrition Scanner (in development).
-                    <a href="privacy-policy.html#foodfit-scan">Privacy</a> ·
-                    <a href="support.html#foodfit-scan">Support</a></li>
-                  <li><strong>Match The Color</strong> — Multiplayer Color Matching Game (in development).
-                    <a href="privacy-policy.html#match-the-color">Privacy</a> ·
-                    <a href="support.html#match-the-color">Support</a></li>
-                  <li><strong>Ball Battle Arena</strong> - Physics Auto Battler (in development).
-                    <a href="privacy-policy.html#ball-battle-arena">Privacy</a> · <a href="support.html#ball-battle-arena">Support</a></li>
-                </ul>
-              </div>
-            </noscript>
-          </div>
-        </div>
-
+    <dialog id="details" aria-labelledby="detail-title" aria-describedby="detail-copy">
+      <form method="dialog">
+        <button aria-label="Close details" autofocus>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </form>
+      <div class="detail-icon"></div>
+      <h2 id="detail-title"></h2>
+      <p id="detail-copy"></p>
+      <div class="detail-action"></div>
+      <div class="help-links">
+        <a class="app-help">Support</a>
+        <a class="app-privacy">Privacy policy</a>
       </div>
-    </section>
-
-    <!-- ── Contact ───────────────────────────── -->
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-header center">
-          <p class="eyebrow">Get in touch</p>
-          <h2 class="section-title" id="contact-heading">Contact</h2>
-          <p class="section-desc">
-            One inbox for everything — we read every message.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-topic">
-            <div class="value-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-            </div>
-            <h3>Technical support</h3>
-            <p>Something not working? Check the <a href="support.html">support page</a> first, then email us.</p>
-          </div>
-          <div class="contact-topic">
-            <div class="value-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3>Privacy questions</h3>
-            <p>Data requests or questions about a <a href="privacy-policy.html">privacy policy</a>.</p>
-          </div>
-          <div class="contact-topic">
-            <div class="value-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
-            </div>
-            <h3>Bug reports</h3>
-            <p>Tell us the app, your Android version, and what happened.</p>
-          </div>
-          <div class="contact-topic">
-            <div class="value-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </div>
-            <h3>Feedback &amp; ideas</h3>
-            <p>Feature ideas and suggestions shape what we build next.</p>
-          </div>
-        </div>
-
-        <div class="contact-email-row">
-          <a href="mailto:miniforgedev@gmail.com" class="contact-email">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            miniforgedev@gmail.com
-          </a>
-          <p class="contact-email-note">Include the app name and your Android version for faster help.</p>
-        </div>
-
-      </div>
-    </section>
-
+    </dialog>
   </main>
 
-  <!-- ══════════════════ FOOTER ══════════════════ -->
-  <footer class="site-footer" aria-label="Site footer">
-    <div class="container">
-      <div class="footer-main">
-
-        <div class="footer-brand">
-          <a href="/" class="brand" aria-label="Mini Forge Dev — home">
-            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-              <path fill="var(--accent)" d="M5.2 10.5 H21 C25.6 10.5 28.6 12.4 29.8 15.4 C27.1 16.9 23.9 17.5 20.8 17.5 H5.2 Q3 17.5 3 15.3 V12.7 Q3 10.5 5.2 10.5 Z"/>
-              <path fill="var(--accent)" opacity="0.82" d="M11.8 17.5 H18.6 L17.8 22 H12.6 Z"/>
-              <rect fill="var(--accent)" opacity="0.55" x="8" y="22" width="14.5" height="4.3" rx="1.7"/>
-              <path fill="var(--ember)" d="M25.8 1.4 L26.9 3.8 L29.3 4.9 L26.9 6 L25.8 8.4 L24.7 6 L22.3 4.9 L24.7 3.8 Z"/>
-            </svg>
-            <span class="brand-name">Mini Forge <em>Dev</em></span>
-          </a>
-          <p class="footer-tagline">
-            Small apps, carefully forged. Focused Android games and tools from an independent studio.
-          </p>
-        </div>
-
-        <nav class="footer-col" aria-label="Apps">
-          <h2 class="footer-col-title">Apps</h2>
-          <ul data-footer-apps>
-            <li><a href="/#app-anime-pulse">Anime Pulse</a></li>
-            <li><a href="/#app-letter-rise">Letter Rise</a></li>
-            <li><a href="/#app-letterforge">LetterForge</a></li>
-            <li><a href="/#app-emoji-guess">Emoji Guess</a></li>
-            <li><a href="/#app-guess-the-time">Guess The Time</a></li>
-            <li><a href="/#app-foodfit-scan">FoodFit Scan</a></li>
-            <li><a href="/#app-match-the-color">Match The Color</a></li>
-            <li><a href="/#app-ball-battle-arena">Ball Battle Arena</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Legal">
-          <h2 class="footer-col-title">Legal</h2>
-          <ul>
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="app-ads.txt">app-ads.txt</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Help">
-          <h2 class="footer-col-title">Help</h2>
-          <ul>
-            <li><a href="support.html">Support</a></li>
-            <li><a href="/#contact">Contact</a></li>
-            <li><a href="mailto:miniforgedev@gmail.com">Email us</a></li>
-          </ul>
-        </nav>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copy">&copy; <span id="footer-year">2026</span> Mini Forge Dev. All rights reserved.</p>
-        <p class="footer-disclaimer">
-          Anime Pulse is an independent application and is not endorsed by or affiliated with
-          AniList or any anime publisher. Google Play is a trademark of Google LLC.
-        </p>
-      </div>
+  <footer class="container" id="contact">
+    <div class="credits">
+      <span>© <span id="footer-year">2026</span> Mini Forge Dev</span>
+      <a class="mail" href="mailto:miniforgedev@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        miniforgedev@gmail.com
+      </a>
+      <nav aria-label="Help"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a><a href="app-ads.txt">app-ads.txt</a></nav>
     </div>
+    <p>Anime Pulse is independent of AniList and anime publishers. Google Play is a trademark of Google LLC.</p>
   </footer>
 
   <script src="script.js"></script>
-  <script src="assets/apps-data.js?v=20261226"></script>
-  <script src="assets/app-renderer.js"></script>
+  <script src="assets/apps-data.js?v=20261226b"></script>
+  <script src="assets/app-renderer.js?v=20261226b"></script>
   <script src="assets/theme.js"></script>
-
+  <script src="assets/valley.js"></script>
 </body>
 </html>

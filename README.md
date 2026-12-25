@@ -12,7 +12,7 @@ no external fonts or CDNs.
 
 ```
 /
-├── index.html                  Home: hero, values strip, app directory, contact
+├── index.html                  Home: animated landscape, gallery, contact
 ├── privacy-policy.html         All app privacy policies (hash-switched panels)
 ├── support.html                All app support FAQs (hash-switched panels)
 ├── privacy.html                Redirect → privacy-policy.html (keep: old published URL)
@@ -22,12 +22,15 @@ no external fonts or CDNs.
 ├── app-ads.txt                 AdMob authorisation (must stay at root)
 ├── robots.txt                  Crawl rules + sitemap URL
 ├── sitemap.xml                 Home, privacy-policy, support
-├── styles.css                  Design system + all component styles
+├── styles.css                  Shared styles and support / privacy layouts
 ├── script.js                   Header scroll state, mobile nav, footer year
 ├── assets/
+│   ├── home.css                Homepage and responsive catalog styles
+│   ├── forge.webp              3:1 forge illustration
+│   ├── valley.js               Decorative motion and pause control
 │   ├── apps-data.js            ★ Single source of truth for app metadata
 │   ├── app-renderer.js         Renders app cards, selector tabs, footer app
-│   │                           links, counts; drives hash navigation
+│   │                           links and filters, drives hash navigation
 │   ├── theme.js                Theme toggle behaviour (persistence, meta color)
 │   ├── logo.svg                Brand lockup (mark + wordmark)
 │   ├── logo-original.svg       Previous logo, preserved for reference
@@ -47,9 +50,11 @@ Every page reads app identity from `window.MFD_APPS`. Each entry:
 |-----------------|------------------------------------------------------------|
 | `id`            | Kebab-case slug; also the privacy/support hash             |
 | `name`          | Display name (must match Google Play listing)              |
-| `category`      | Short category label shown on cards                        |
+| `category`      | Fallback for the short card summary                        |
 | `kind`          | `game` or `app`                                            |
-| `description`   | 1–2 sentence card description                              |
+| `tagline`       | Short summary shown on the card                            |
+| `tint`          | CSS color for the icon background and stars                |
+| `description`   | More detail in the app info dialog                         |
 | `logo`          | Original full-size logo (source asset)                     |
 | `optimizedLogo` | 256×256 WebP used everywhere on the site                   |
 | `status`        | `published` or `coming-soon`                               |
@@ -60,7 +65,7 @@ Every page reads app identity from `window.MFD_APPS`. Each entry:
 
 The renderer builds from this data:
 
-- Home app cards (published / coming-soon groups) and live counts
+- Home cards with All, Games and Apps filters and an info dialog
 - Google Play buttons (published apps only, `target="_blank"` +
   `rel="noopener noreferrer"`)
 - Privacy and Support app selector tabs
@@ -79,7 +84,7 @@ no-JavaScript readability.
   before CSS paints, so there is no flash.
 - The header toggle stores the choice in `localStorage` under `mfd-theme`
   and updates `<meta name="theme-color">`.
-- All colors are semantic custom properties in `styles.css`
+- Theme colors are shared between `styles.css` and `assets/home.css`
   (`--page-bg`, `--surface-1..3`, `--text-primary`, `--accent`, …) with a
   `:root[data-theme="light"]` override block. Style new components with
   tokens only — never hard-coded colors — and they work in both themes.

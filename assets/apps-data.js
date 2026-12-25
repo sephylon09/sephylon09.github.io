@@ -14,7 +14,9 @@ window.MFD_APPS = [
     playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.animepulse",
     privacyHash: "anime-pulse",
     supportHash: "anime-pulse",
-    packageId: "com.sephylon.animepulse"
+    packageId: "com.sephylon.animepulse",
+    tagline: "Track your weekly anime lineup.",
+    tint: "#b980ff"
   },
   {
     id: "letter-rise",
@@ -28,11 +30,13 @@ window.MFD_APPS = [
     playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.letterrise",
     privacyHash: "letter-rise",
     supportHash: "letter-rise",
-    packageId: "com.sephylon.letterrise"
+    packageId: "com.sephylon.letterrise",
+    tagline: "Make words before the board fills.",
+    tint: "#4dbbff"
   },
   {
     id: "letterforge",
-    name: "LetterForge",
+    name: "Letter Forge",
     category: "Word Puzzle Game",
     kind: "game",
     description: "Forge words through daily challenges and endless puzzles, with hints, achievements, and offline progress.",
@@ -42,7 +46,9 @@ window.MFD_APPS = [
     playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.letterforge",
     privacyHash: "letterforge",
     supportHash: "letterforge",
-    packageId: "com.sephylon.letterforge"
+    packageId: "com.sephylon.letterforge",
+    tagline: "Solve a fresh word puzzle daily.",
+    tint: "#ffad54"
   },
   {
     id: "emoji-guess",
@@ -52,11 +58,13 @@ window.MFD_APPS = [
     description: "Guess words, movies, food, countries, and animals from emoji clues. Earn coins, use hints, and play offline.",
     logo: "assets/emoji_guess_logo.png",
     optimizedLogo: "assets/app-icons/emojiguess.webp",
-    status: "coming-soon",
-    playUrl: null,
+    status: "published",
+    playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.emojiguess",
     privacyHash: "emoji-guess",
     supportHash: "emoji-guess",
-    packageId: null
+    packageId: "com.sephylon.emojiguess",
+    tagline: "Crack the emoji clues.",
+    tint: "#fa85c7"
   },
   {
     id: "guess-the-time",
@@ -66,25 +74,29 @@ window.MFD_APPS = [
     description: "Create a room, invite friends, and guess the hidden time across rounds to see who lands closest.",
     logo: "assets/guessthetime_logo.png",
     optimizedLogo: "assets/app-icons/guessthetime.webp",
-    status: "coming-soon",
-    playUrl: null,
+    status: "published",
+    playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.guessthetime",
     privacyHash: "guess-the-time",
     supportHash: "guess-the-time",
-    packageId: null
+    packageId: "com.sephylon.guessthetime",
+    tagline: "Beat friends at guessing the time.",
+    tint: "#b3e850"
   },
   {
     id: "foodfit-scan",
-    name: "FoodFit Scan",
+    name: "Food Fit Scan",
     category: "Food Barcode & Nutrition Scanner",
     kind: "app",
     description: "Scan or search packaged food to check nutrition, allergens, additives, and how well products fit your goals.",
     logo: "assets/foodfit_logo.png",
     optimizedLogo: "assets/app-icons/foodfit.webp",
-    status: "coming-soon",
-    playUrl: null,
+    status: "published",
+    playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.foodfitscan",
     privacyHash: "foodfit-scan",
     supportHash: "foodfit-scan",
-    packageId: null
+    packageId: "com.sephylon.foodfitscan",
+    tagline: "Scan food labels for allergens.",
+    tint: "#40daa6"
   },
   {
     id: "match-the-color",
@@ -94,11 +106,13 @@ window.MFD_APPS = [
     description: "Memorize a target color, recreate it as closely as possible, and compete across multiple rounds. Play solo or create a room and challenge friends.",
     logo: "assets/matchthecolor_logo.png",
     optimizedLogo: "assets/app-icons/matchthecolor.webp",
-    status: "coming-soon",
-    playUrl: null,
+    status: "published",
+    playUrl: "https://play.google.com/store/apps/details?id=com.sephylon.matchthecolor",
     privacyHash: "match-the-color",
     supportHash: "match-the-color",
-    packageId: null
+    packageId: "com.sephylon.matchthecolor",
+    tagline: "Recreate a color from memory.",
+    tint: "#ff8588"
   },
   {
     id: "ball-battle-arena",
@@ -112,7 +126,8 @@ window.MFD_APPS = [
     playUrl: null,
     privacyHash: "ball-battle-arena",
     supportHash: "ball-battle-arena",
-    packageId: "com.bolttable.ballbattlearena"
+    packageId: "com.bolttable.ballbattlearena",
+    tagline: "Fuse fighters for physics duels.",
+    tint: "#729cff"
   }
-
 ];

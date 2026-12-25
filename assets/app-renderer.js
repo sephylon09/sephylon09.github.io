@@ -39,84 +39,91 @@
 
   /* ── Home page: app directory ──────────────────────── */
 
-  var PLAY_ICON =
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-    '<path d="M4.1 2.4a1.6 1.6 0 0 0-.6 1.3v16.6c0 .53.23 1 .6 1.3l9.35-9.6L4.1 2.4z"/>' +
-    '<path d="M15.6 10.5 5.9 1.9c.3-.1.66-.06 1 .13l11.05 6.3-2.35 2.17z" opacity="0.85"/>' +
-    '<path d="m15.6 13.5 2.35 2.17L6.9 21.97c-.34.19-.7.23-1 .13l9.7-8.6z" opacity="0.85"/>' +
-    '<path d="m18.9 9-2.1 2 2.1 2 2.5-1.43c.8-.46.8-1.68 0-2.14L18.9 9z" opacity="0.7"/>' +
-    "</svg>";
-
-  function buildCard(app) {
-    var card = el("article", "app-card");
-    card.id = "app-" + app.id;
-
-    var top = el("div", "app-card-top");
-    top.appendChild(icon(app, 56, true));
-
-    var identity = el("div", "app-card-id");
-    identity.appendChild(el("h3", "app-card-name", app.name));
-    identity.appendChild(el("p", "app-card-category", app.category));
-    top.appendChild(identity);
-    card.appendChild(top);
-
-    card.appendChild(el("p", "app-card-desc", app.description));
-
-    var actions = el("div", "app-card-actions");
-    if (app.status === "published" && app.playUrl) {
-      var play = el("a", "btn btn-primary btn-sm");
-      play.href = app.playUrl;
-      play.target = "_blank";
-      play.rel = "noopener noreferrer";
-      play.innerHTML = PLAY_ICON;
-      play.appendChild(document.createTextNode("Google Play"));
-      var sr = el("span", "sr-only", " (opens in a new tab)");
-      play.appendChild(sr);
-      actions.appendChild(play);
-    } else {
-      var soon = el("span", "app-soon-note", "In development");
-      actions.appendChild(soon);
-    }
-
-    var links = el("div", "app-card-links");
-    var privacy = el("a", "app-card-link", "Privacy");
-    privacy.href = "privacy-policy.html#" + app.privacyHash;
-    var support = el("a", "app-card-link", "Support");
-    support.href = "support.html#" + app.supportHash;
-    links.appendChild(privacy);
-    links.appendChild(support);
-    actions.appendChild(links);
-    card.appendChild(actions);
-
-    return card;
-  }
-
   function renderGrids() {
-    var grids = document.querySelectorAll("[data-app-grid]");
-    if (!grids.length) return false;
-    for (var i = 0; i < grids.length; i++) {
-      var grid = grids[i];
-      var wanted = grid.getAttribute("data-app-grid");
-      grid.innerHTML = "";
-      for (var j = 0; j < APPS.length; j++) {
-        if (APPS[j].status === wanted) grid.appendChild(buildCard(APPS[j]));
-      }
+    const grid = document.querySelector("[data-app-grid]");
+    if (!grid) return false;
+
+    const filters = document.querySelector(".filters");
+    const template = document.getElementById("tile");
+    const dialog = document.getElementById("details");
+    const buttons = Array.from(filters.querySelectorAll("button"));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function details(app, action) {
+      dialog.querySelector(".detail-icon").replaceChildren(icon(app, 84));
+      dialog.querySelector("#detail-title").textContent = app.name;
+      dialog.querySelector("#detail-copy").textContent = app.description;
+      dialog.querySelector(".app-help").href = "support.html#" + app.supportHash;
+      dialog.querySelector(".app-privacy").href = "privacy-policy.html#" + app.privacyHash;
+      dialog.querySelector(".detail-action").replaceChildren(action.cloneNode(true));
+      dialog.showModal();
     }
+
+    dialog.addEventListener("click", function (event) {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+
+    for (const app of APPS) {
+      const tile = template.content.firstElementChild.cloneNode(true);
+      tile.id = "app-" + app.id;
+      tile.dataset.kind = app.kind;
+      tile.style.setProperty("--tint", app.tint || "var(--accent)");
+      tile.querySelector(".stage").append(icon(app, 104, false));
+      tile.querySelector("h3").textContent = app.name;
+      tile.querySelector("p").textContent = app.tagline || app.category;
+
+      let action = tile.querySelector(".get");
+      if (app.status === "published" && app.playUrl) {
+        action.href = app.playUrl;
+        action.setAttribute("aria-label", app.name + " on Google Play (opens in a new tab)");
+      } else {
+        const status = el("span", "in-progress", "In development");
+        action.replaceWith(status);
+        action = status;
+        tile.classList.add("upcoming");
+      }
+      const info = tile.querySelector(".more");
+      info.setAttribute("aria-label", "About " + app.name + ", support and privacy");
+      info.addEventListener("click", () => details(app, action));
+      grid.append(tile);
+    }
+
+    function filter(kind) {
+      let count = 0;
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
+      }
+      for (const tile of grid.children) {
+        tile.hidden = kind !== "all" && tile.dataset.kind !== kind;
+        if (tile.hidden) continue;
+        if (!motion.matches && tile.animate) {
+          tile.animate([{ opacity: 0, translate: "0 12px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 330, delay: count * 36, easing: "ease-out", fill: "backwards" });
+        }
+        count++;
+      }
+      const unit = kind === "all" ? "titles" : kind + (count === 1 ? "" : "s");
+      document.getElementById("result-count").textContent = count + " " + unit + " shown";
+    }
+
+    filters.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") !== "true") filter(button.dataset.kind);
+      });
+    }
+    filter("all");
+    window.addEventListener("hashchange", () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && target.hidden && grid.contains(target)) {
+        filter("all");
+        target.scrollIntoView();
+      }
+    });
     return true;
-  }
-
-  /* ── Live app counts (hero stats, group badges) ────── */
-
-  function renderCounts() {
-    var counters = document.querySelectorAll("[data-app-count]");
-    for (var i = 0; i < counters.length; i++) {
-      var wanted = counters[i].getAttribute("data-app-count");
-      var n = 0;
-      for (var j = 0; j < APPS.length; j++) {
-        if (wanted === "all" || APPS[j].status === wanted) n++;
-      }
-      counters[i].textContent = String(n);
-    }
   }
 
   /* ── Footer: per-app links ─────────────────────────── */
@@ -262,7 +269,6 @@
 
   function init() {
     var renderedGrids = renderGrids();
-    renderCounts();
     renderFooterApps();
 
     var containers = document.querySelectorAll("[data-switcher]");
