@@ -99,5 +99,20 @@ window.MFD_APPS = [
     privacyHash: "match-the-color",
     supportHash: "match-the-color",
     packageId: null
+  },
+  {
+    id: "ball-battle-arena",
+    name: "Ball Battle Arena",
+    category: "Physics Auto Battler",
+    kind: "game",
+    description: "Choose a fighter and watch ricochets turn a duel around. Master 50 balls and discover 1,225 fusions, from venomous drills to electrified ice.",
+    logo: "assets/ball-battle-arena_logo.png",
+    optimizedLogo: "assets/app-icons/ball-battle-arena.webp",
+    status: "coming-soon",
+    playUrl: null,
+    privacyHash: "ball-battle-arena",
+    supportHash: "ball-battle-arena",
+    packageId: "com.bolttable.ballbattlearena"
   }
+
 ];
